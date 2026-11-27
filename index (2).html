@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faixa Overnight 6L — WDO</title>
+<style>
+  :root{
+    --bg:#0e1116; --card:#161b22; --line:#262d38; --txt:#e6edf3; --dim:#8b949e;
+    --verde:#00c853; --vermelho:#ff1744; --cinza:#9e9e9e; --ambar:#ffb300;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:var(--bg);color:var(--txt);
+       font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:720px;margin:0 auto;padding:20px 16px 56px}
+  h1{font-size:20px;font-weight:650;letter-spacing:.01em;margin:0 0 4px}
+  .sub{color:var(--dim);font-size:15px;margin:0 0 22px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+        padding:18px;margin-bottom:16px}
+  .rot{font-size:14px;font-weight:600;color:var(--dim);text-transform:uppercase;
+       letter-spacing:.08em;margin-bottom:10px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  label{display:block;font-size:15px;color:var(--dim);margin-bottom:6px;font-weight:500}
+  input{width:100%;background:#0b0e13;border:2px solid var(--line);border-radius:10px;
+        color:var(--txt);font-size:30px;font-weight:650;padding:12px 14px;
+        font-variant-numeric:tabular-nums;outline:none}
+  input:focus{border-color:#3b82f6}
+  input::placeholder{color:#3d4654;font-weight:500}
+  .opc{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+  .opc summary{cursor:pointer;color:var(--dim);font-size:15px;font-weight:600;
+               list-style:none;display:flex;align-items:center;gap:8px}
+  .opc summary::-webkit-details-marker{display:none}
+  .opc summary::before{content:"+";font-size:19px;line-height:1}
+  .opc[open] summary::before{content:"\2212"}
+  .opc .grid2{margin-top:14px}
+  .nivel{display:flex;align-items:baseline;justify-content:space-between;
+         padding:16px 0;border-bottom:1px solid var(--line)}
+  .nivel:last-child{border-bottom:none}
+  .nivel .n{font-size:17px;font-weight:650;letter-spacing:.06em;text-transform:uppercase}
+  .nivel .v{font-size:46px;font-weight:750;font-variant-numeric:tabular-nums;line-height:1}
+  .cv{color:var(--vermelho)} .cm{color:var(--cinza)} .cc{color:var(--verde)}
+  .faixa{display:flex;align-items:baseline;justify-content:space-between;
+         margin-top:6px;padding-top:16px;border-top:2px solid var(--line)}
+  .faixa .n{font-size:17px;font-weight:650;letter-spacing:.06em}
+  .faixa .v{font-size:40px;font-weight:750;font-variant-numeric:tabular-nums}
+  .vd{border-radius:14px;padding:20px;text-align:center;margin-bottom:16px;border:2px solid}
+  .vd .t{font-size:38px;font-weight:800;letter-spacing:.02em;line-height:1.1}
+  .vd .m{font-size:19px;font-weight:550;margin-top:8px;opacity:.9}
+  .ok{background:rgba(0,200,83,.12);border-color:var(--verde);color:var(--verde)}
+  .no{background:rgba(255,23,68,.12);border-color:var(--vermelho);color:var(--vermelho)}
+  .nd{background:rgba(158,158,158,.1);border-color:#3d4654;color:var(--dim)}
+  .ordem{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:21px;
+         font-variant-numeric:tabular-nums;align-items:baseline}
+  .ordem .k{color:var(--dim);font-size:16px;font-weight:600}
+  .ordem .vv{font-weight:700}
+  .chk{display:flex;gap:10px;align-items:flex-start;font-size:16px;padding:7px 0;line-height:1.35}
+  .chk .i{flex:0 0 22px;font-size:19px;font-weight:800;text-align:center}
+  .pass{color:var(--verde)} .fail{color:var(--vermelho)} .skip{color:#5b6673}
+  .nota{color:var(--dim);font-size:14px;line-height:1.5;margin-top:14px}
+  .nota b{color:#c9d1d9}
+  button.zera{width:100%;margin-top:4px;background:transparent;border:1px solid var(--line);
+       color:var(--dim);font-size:15px;font-weight:600;padding:12px;border-radius:10px;cursor:pointer}
+  button.zera:active{background:#1c232e}
+  @media (max-width:430px){
+    .nivel .v{font-size:38px} .faixa .v{font-size:33px} .vd .t{font-size:31px} input{font-size:26px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Faixa Overnight 6L → WDO</h1>
+  <p class="sub">Janela do 6L: 18:00 às 08:00</p>
+
+  <div class="card">
+    <div class="rot">Leitura do 6L</div>
+    <div class="grid2">
+      <div>
+        <label>Máxima do 6L</label>
+        <input id="mx" type="text" inputmode="decimal" placeholder="0,17295" autocomplete="off">
+      </div>
+      <div>
+        <label>Mínima do 6L</label>
+        <input id="mn" type="text" inputmode="decimal" placeholder="0,17200" autocomplete="off">
+      </div>
+    </div>
+    <details class="opc" id="det">
+      <summary>Ancoragem e abertura (opcional)</summary>
+      <div class="grid2">
+        <div>
+          <label>6L às 18:00</label>
+          <input id="r6" type="text" inputmode="decimal" placeholder="0,17250" autocomplete="off">
+        </div>
+        <div>
+          <label>WDO às 18:00</label>
+          <input id="rw" type="text" inputmode="decimal" placeholder="5794" autocomplete="off">
+        </div>
+      </div>
+      <div style="margin-top:12px">
+        <label>Abertura das 9:00 (WDO)</label>
+        <input id="ab" type="text" inputmode="decimal" placeholder="5780" autocomplete="off">
+      </div>
+    </details>
+    <button class="zera" id="zera">limpar</button>
+  </div>
+
+  <div id="vd" class="vd nd"><div class="t">—</div><div class="m">preencha a máxima e a mínima</div></div>
+
+  <div class="card">
+    <div class="nivel"><span class="n cv">Venda</span><span class="v cv" id="oV">—</span></div>
+    <div class="nivel"><span class="n cm">Meio</span><span class="v cm" id="oM">—</span></div>
+    <div class="nivel"><span class="n cc">Compra</span><span class="v cc" id="oC">—</span></div>
+    <div class="faixa"><span class="n">Faixa</span><span class="v" id="oF">—</span></div>
+  </div>
+
+  <div class="card" id="cardChk">
+    <div class="rot">Checklist</div>
+    <div id="chk"></div>
+  </div>
+
+  <div class="card" id="cardOrd">
+    <div class="rot">Ordens a apregoar</div>
+    <div class="ordem" id="ord"></div>
+    <p class="nota">Entrada <b>5 pontos antes da linha</b>. Stop <b>10 pontos além da linha</b>. Alvo na linha oposta. Faixa estreita: vira a mão no alvo até o primeiro stop.</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  var E=function(id){return document.getElementById(id)};
+  var campos=["mx","mn","r6","rw","ab"];
+  var KEY="ovn6l.v1";
+
+  function num(s){
+    if(s===null||s===undefined)return NaN;
+    s=String(s).trim().replace(/\s/g,"");
+    if(!s)return NaN;
+    if(s.indexOf(",")>-1&&s.indexOf(".")>-1){ s=s.replace(/\./g,"").replace(",","."); }
+    else { s=s.replace(",","."); }
+    var v=parseFloat(s);
+    return isFinite(v)?v:NaN;
+  }
+  function fmt(v,d){
+    if(!isFinite(v))return "—";
+    return v.toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d});
+  }
+  function inv(p){ return (isFinite(p)&&p>0)?1000/p:NaN; }
+
+  function salvar(){
+    try{
+      var o={};campos.forEach(function(k){o[k]=E(k).value});
+      o._det=E("det").open;
+      localStorage.setItem(KEY,JSON.stringify(o));
+    }catch(e){}
+  }
+  function carregar(){
+    try{
+      var o=JSON.parse(localStorage.getItem(KEY)||"{}");
+      campos.forEach(function(k){ if(o[k]!==undefined)E(k).value=o[k] });
+      if(o._det)E("det").open=true;
+    }catch(e){}
+  }
+
+  function linha(estado,txt){
+    var i=estado==="pass"?"✓":estado==="fail"?"✕":"·";
+    return '<div class="chk"><span class="i '+estado+'">'+i+'</span><span class="'+
+           (estado==="skip"?"skip":"")+'">'+txt+'</span></div>';
+  }
+
+  function calc(){
+    var mx=num(E("mx").value), mn=num(E("mn").value);
+    var r6=num(E("r6").value), rw=num(E("rw").value), ab=num(E("ab").value);
+
+    var base=0, ancorado=false;
+    if(isFinite(r6)&&r6>0&&isFinite(rw)){ base=rw-inv(r6); ancorado=true; }
+
+    var compra=NaN,venda=NaN,meio=NaN,faixa=NaN;
+    if(isFinite(mx)&&mx>0&&isFinite(mn)&&mn>0){
+      compra=inv(mx)+base;
+      venda =inv(mn)+base;
+      faixa =venda-compra;
+      meio  =compra+faixa/2;
+    }
+    var d=ancorado?1:1;
+    E("oC").textContent=fmt(compra,d);
+    E("oV").textContent=fmt(venda,d);
+    E("oM").textContent=fmt(meio,d);
+    E("oF").textContent=isFinite(faixa)?fmt(faixa,1)+" pts":"—";
+
+    var vd=E("vd"), ch=E("chk"), or=E("ord");
+
+    if(!isFinite(faixa)){
+      vd.className="vd nd";
+      vd.innerHTML='<div class="t">—</div><div class="m">preencha a máxima e a mínima</div>';
+      ch.innerHTML=linha("skip","aguardando a leitura do 6L");
+      or.innerHTML="";
+      salvar(); return;
+    }
+    if(faixa<=0){
+      vd.className="vd no";
+      vd.innerHTML='<div class="t">DADO INVERTIDO</div><div class="m">a máxima do 6L tem que ser maior que a mínima</div>';
+      ch.innerHTML=linha("fail","máxima menor que a mínima — confere os dois campos");
+      or.innerHTML="";
+      salvar(); return;
+    }
+
+    var html="", ok=true, motivo="apregoa os dois lados";
+
+    if(faixa>50){ ok=false; motivo="faixa de "+fmt(faixa,1)+" pts, acima de 50";
+      html+=linha("fail","Faixa "+fmt(faixa,1)+" pts — <b>acima de 50, não opera</b>"); }
+    else if(faixa<20){ html+=linha("pass","Faixa "+fmt(faixa,1)+" pts — <b>estreita</b>: vira a mão no alvo até o primeiro stop"); }
+    else { html+=linha("pass","Faixa "+fmt(faixa,1)+" pts — <b>ampla</b>: sai no alvo ou no stop, não vira"); }
+
+    if(!isFinite(ab)){
+      html+=linha("skip","Abertura das 9:00 não informada — confere se abriu dentro da faixa");
+    } else if(ab<=compra||ab>=venda){
+      ok=false; motivo="abriu fora da faixa";
+      html+=linha("fail","Abertura "+fmt(ab,1)+" — <b>fora da faixa, não opera</b>");
+    } else if(ab<=compra+5){
+      html+=linha("pass","Abertura "+fmt(ab,1)+" — dentro da zona de 5 pts da compra: entra na abertura");
+    } else if(ab>=venda-5){
+      html+=linha("pass","Abertura "+fmt(ab,1)+" — dentro da zona de 5 pts da venda: entra na abertura");
+    } else {
+      html+=linha("skip","Abertura "+fmt(ab,1)+" — entra na zona de 5 pts da linha, no toque");
+    }
+
+    html+=ancorado
+      ? linha("pass","Ancorado no WDO das 18:00 (base "+fmt(base,1)+" pts)")
+      : linha("skip","Sem ancoragem — níveis em 1000/6L puro");
+
+    ch.innerHTML=html;
+    vd.className="vd "+(ok?"ok":"no");
+    vd.innerHTML='<div class="t">'+(ok?"OPERA":"NÃO OPERA")+'</div><div class="m">'+motivo+'</div>';
+
+    if(ok){
+      or.innerHTML=
+        '<span class="k">COMPRA entra em</span><span class="vv cc">'+fmt(compra+5,d)+'</span>'+
+        '<span class="k">alvo</span><span class="vv">'+fmt(venda,d)+'</span>'+
+        '<span class="k">stop</span><span class="vv">'+fmt(compra-10,d)+'</span>'+
+        '<span class="k" style="padding-top:10px"></span><span></span>'+
+        '<span class="k">VENDA entra em</span><span class="vv cv">'+fmt(venda-5,d)+'</span>'+
+        '<span class="k">alvo</span><span class="vv">'+fmt(compra,d)+'</span>'+
+        '<span class="k">stop</span><span class="vv">'+fmt(venda+10,d)+'</span>';
+    } else {
+      or.innerHTML='<span class="k">—</span><span class="vv" style="color:var(--dim)">dia encerrado</span>';
+    }
+    salvar();
+  }
+
+  campos.forEach(function(k){ E(k).addEventListener("input",calc) });
+  E("det").addEventListener("toggle",salvar);
+  E("zera").addEventListener("click",function(){
+    campos.forEach(function(k){E(k).value=""});
+    calc(); E("mx").focus();
+  });
+  carregar(); calc();
+})();
+</script>
+</body>
+</html>
